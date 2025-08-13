@@ -145,7 +145,7 @@ def ap_invoice(text):
 def extract_entrysummary(text):
 
     response = client.chat.completions.create(
-                model="gpt-4-1106-preview",
+                model="gpt-4o",
                 response_format={ "type": "json_object" },
                 messages=[
                          {
@@ -223,7 +223,7 @@ def analyze_read(path):
 def extract_invoice(text):
 
     response = client.chat.completions.create(
-                    model="gpt-4-1106-preview",
+                    model="gpt-4o",
                     response_format={ "type": "json_object" },
                     messages=[
                             {
@@ -269,7 +269,7 @@ def extract_invoice(text):
 def extract_duties(text):
 
     response = client.chat.completions.create(
-                            model="gpt-4-1106-preview",
+                            model="gpt-4o",
                             response_format={ "type": "json_object" },
                             messages=[
                                      {
@@ -313,7 +313,7 @@ def extract_duties(text):
 def extract_packaging(text):
 
     response = client.chat.completions.create(
-                            model="gpt-4-1106-preview",
+                            model="gpt-4o",
                             response_format={ "type": "json_object" },
                             messages=[
                                      {
@@ -519,10 +519,10 @@ with col2:
                             #st.write(boe_eval['be_no'].dtype)
                             #st.write(merged_df["be_no"].dtype)
                             
-                            if merged_df['be_no'].tolist()[0] in cache_boes:
-                                #st.write("Found in cache")
-                                merged_df=boe_eval[boe_eval['be_no']==(merged_df['be_no'].tolist()[0])]
-                                #st.dataframe(merged_df)
+                            # if merged_df['be_no'].tolist()[0] in cache_boes:
+                            #     #st.write("Found in cache")
+                            #     merged_df=boe_eval[boe_eval['be_no']==(merged_df['be_no'].tolist()[0])]
+                            #     #st.dataframe(merged_df)
                                 #csv = merged_df.to_csv(index=False)
                                 #csv_as_bytes = StringIO(csv).getvalue().encode('utf-8')
                                 #st.download_button(label="Download a CSV",data=csv_as_bytes,file_name='data.csv',mime='text/csv')
@@ -546,9 +546,9 @@ with col2:
                             #st.write(type(cache_boes[0]))
                             #st.write(type(merged_df['be_no'].tolist()[0]))
 
-                            if merged_df['be_no'].tolist()[0] in cache_boes:
-                                st.write("Found in cache")
-                                merged_df=boe_eval[boe_eval['be_no']==merged_df['be_no'].tolist()[0]]
+                            # if merged_df['be_no'].tolist()[0] in cache_boes:
+                            #     st.write("Found in cache")
+                            #     merged_df=boe_eval[boe_eval['be_no']==merged_df['be_no'].tolist()[0]]
                        
                             
                             st.dataframe(merged_df)
@@ -576,8 +576,8 @@ with col2:
                            
                           
                            final['be_no']= final['be_no'].astype('str')
-                           if final['be_no'].tolist()[0] in cache_boes:
-                            final= boe_eval[boe_eval['be_no']==final['be_no'].tolist()[0]]
+                        #    if final['be_no'].tolist()[0] in cache_boes:
+                        #     final= boe_eval[boe_eval['be_no']==final['be_no'].tolist()[0]]
                            st.dataframe(final)
                            csv = final.to_csv(index=False)
                            csv_as_bytes = StringIO(csv).getvalue().encode('utf-8')
